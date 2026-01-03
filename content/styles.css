@@ -1,0 +1,608 @@
+/* PowerChat - Premium Glass Theme (v2.0) */
+
+:root {
+  /* 
+    Premium Dark Palette 
+    Based on specific high-end interface standards (Raycast/Linear)
+    Rich dark grays instead of pure black for warmth and depth.
+  */
+  --pc-bg: #111111;
+  /* Rich Dark */
+  --pc-bg-glass: rgba(17, 17, 17, 0.85);
+  --pc-bg-subtle: #1c1c1c;
+  --pc-bg-surface: #222222;
+
+  --pc-border: rgba(255, 255, 255, 0.08);
+  --pc-border-hover: rgba(255, 255, 255, 0.15);
+  --pc-border-highlight: rgba(255, 255, 255, 0.1);
+
+  --pc-text: #ededed;
+  --pc-text-muted: #9ca3af;
+  --pc-text-faint: #525252;
+
+  --pc-accent: #ffffff;
+  --pc-accent-rgb: 255, 255, 255;
+  --pc-accent-foreground: #000000;
+
+  --pc-danger: #ef4444;
+
+  /* Metrics */
+  --pc-radius-lg: 16px;
+  --pc-radius-md: 12px;
+  --pc-radius-sm: 8px;
+
+  /* Shadows */
+  --pc-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+  --pc-shadow-lg:
+    0 4px 6px -1px rgba(0, 0, 0, 0.3),
+    0 10px 15px -3px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  /* Inner light lip */
+
+  /* Animation */
+  --pc-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --pc-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Font */
+  --pc-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* Reset & Base */
+#powerchat-container {
+  all: initial;
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  /* Max z-index */
+  font-family: var(--pc-font);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+  /* Allow clicks through empty space */
+}
+
+#powerchat-container * {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 
+  Trigger Button 
+  "The Gray Question Mark" - Subtle but Premium
+*/
+#powerchat-toggle {
+  pointer-events: auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--pc-bg-surface);
+  border: 1px solid var(--pc-border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pc-text-muted);
+  box-shadow: var(--pc-shadow-sm);
+  transition: all 0.2s var(--pc-ease);
+  outline: none;
+  opacity: 1;
+  transform: scale(1);
+}
+
+#powerchat-toggle:hover {
+  background: var(--pc-bg-subtle);
+  color: var(--pc-text);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border-color: var(--pc-border-hover);
+}
+
+#powerchat-toggle:active {
+  transform: scale(0.95);
+}
+
+#powerchat-toggle.hidden {
+  opacity: 0;
+  transform: scale(0.8) translateY(10px);
+  pointer-events: none;
+}
+
+#powerchat-toggle svg {
+  width: 20px;
+  /* Refined size */
+  height: 20px;
+  opacity: 0.9;
+}
+
+/* 
+  Main Panel 
+  Premium Glass Card
+*/
+#powerchat-panel {
+  pointer-events: auto;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 380px;
+  height: 600px;
+  max-height: calc(100vh - 48px);
+  background: var(--pc-bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-lg);
+  box-shadow: var(--pc-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: scale(0.96) translateY(12px);
+  transform-origin: bottom right;
+  transition: all 0.4s var(--pc-spring);
+  overflow: hidden;
+  visibility: hidden;
+}
+
+#powerchat-panel.open {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  visibility: visible;
+}
+
+/* Header */
+.pc-header {
+  height: 56px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--pc-border);
+  background: rgba(17, 17, 17, 0.4);
+  flex-shrink: 0;
+}
+
+.pc-title {
+  color: var(--pc-text);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+.pc-icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--pc-text-muted);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: var(--pc-radius-sm);
+  transition: color 0.2s;
+  display: flex;
+}
+
+.pc-icon-btn:hover {
+  color: var(--pc-text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Messages Area */
+#powerchat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar styling */
+#powerchat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+#powerchat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#powerchat-messages::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+#powerchat-messages::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Welcome Screen */
+.pc-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-top: 60px;
+  color: var(--pc-text);
+  animation: pc-fade-in 0.6s var(--pc-ease);
+}
+
+.pc-welcome-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--pc-bg-surface), var(--pc-bg-subtle));
+  border: 1px solid var(--pc-border);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--pc-text);
+  box-shadow: var(--pc-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.pc-welcome-icon svg {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
+  /* Glow effect */
+}
+
+.pc-welcome h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.pc-welcome p {
+  font-size: 14px;
+  color: var(--pc-text-muted);
+  max-width: 240px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Messages */
+.pc-message {
+  display: flex;
+  flex-direction: column;
+  max-width: 90%;
+  animation: pc-slide-up 0.4s var(--pc-spring);
+}
+
+.pc-message.user {
+  align-self: flex-end;
+}
+
+.pc-message.ai {
+  align-self: flex-start;
+}
+
+.pc-message-content {
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  border-radius: 18px;
+  /* Squircle-ish */
+  position: relative;
+  word-wrap: break-word;
+}
+
+/* User Bubble */
+.pc-message.user .pc-message-content {
+  background: var(--pc-bg-surface);
+  color: var(--pc-text);
+  border: 1px solid var(--pc-border);
+  border-bottom-right-radius: 4px;
+}
+
+/* AI Bubble */
+.pc-message.ai .pc-message-content {
+  background: transparent;
+  color: var(--pc-text);
+  padding-left: 0;
+  /* Align with left edge */
+}
+
+/* System/Error Message */
+.pc-system-message {
+  background: rgba(239, 68, 68, 0.1);
+  /* Red tint */
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: var(--pc-radius-md);
+  padding: 12px;
+  font-size: 13px;
+  color: var(--pc-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.pc-system-message button {
+  background: var(--pc-bg-surface);
+  border: 1px solid var(--pc-border);
+  color: var(--pc-text);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pc-system-message button:hover {
+  background: var(--pc-bg-hover);
+}
+
+/* Code Blocks */
+.pc-message-content code {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+}
+
+/* Footer & Input */
+.pc-footer {
+  padding: 20px;
+  background: transparent;
+  /* Seamless */
+  flex-shrink: 0;
+}
+
+.pc-input-container {
+  display: flex;
+  align-items: flex-end;
+  background: var(--pc-bg-surface);
+  border: 1px solid var(--pc-border);
+  border-radius: 18px;
+  /* Pill/Capsule shape */
+  padding: 8px 10px 8px 16px;
+  box-shadow: var(--pc-shadow-sm);
+  /* Inner depth */
+  transition: all 0.2s;
+  min-height: 52px;
+  /* Taller, more premium feel */
+}
+
+.pc-input-container:focus-within {
+  border-color: var(--pc-border-hover);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.05);
+  background: #2a2a2a;
+  /* Slightly lighter on focus */
+}
+
+#powerchat-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--pc-text);
+  font-size: 15px;
+  line-height: 1.5;
+  resize: none;
+  max-height: 120px;
+  padding: 8px 0;
+  /* Center vertically */
+  font-family: inherit;
+  outline: none;
+  margin-right: 8px;
+}
+
+#powerchat-input::placeholder {
+  color: var(--pc-text-faint);
+}
+
+#powerchat-send {
+  background: var(--pc-accent);
+  color: var(--pc-accent-foreground);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  margin-bottom: 2px;
+}
+
+#powerchat-send:hover:not(:disabled) {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+#powerchat-send:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+#powerchat-send:disabled {
+  background: transparent;
+  color: var(--pc-text-faint);
+  cursor: default;
+}
+
+/* Typing Indicator */
+.pc-typing-dots {
+  display: inline-flex;
+  gap: 4px;
+  padding: 12px 16px;
+  background: var(--pc-bg-surface);
+  border-radius: 18px;
+  border-bottom-left-radius: 4px;
+  border: 1px solid var(--pc-border);
+}
+
+.pc-typing-dots span {
+  width: 6px;
+  height: 6px;
+  background: var(--pc-text-muted);
+  border-radius: 50%;
+  animation: pc-bounce 1.4s infinite ease-in-out both;
+}
+
+.pc-typing-dots span:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.pc-typing-dots span:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+/* Animations */
+@keyframes pc-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pc-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pc-bounce {
+
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+  }
+
+  40% {
+    transform: scale(1);
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+  #powerchat-panel {
+    width: calc(100vw - 32px);
+    right: 16px;
+    bottom: 16px;
+    height: 80vh;
+  }
+}
+
+/* Resize Handle */
+.pc-resize-handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  cursor: nwse-resize;
+  z-index: 20;
+}
+
+/* Diagonal indicator */
+.pc-resize-handle::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid var(--pc-border-highlight);
+  border-left: 2px solid var(--pc-border-highlight);
+  border-top-left-radius: 2px;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.pc-resize-handle:hover::before {
+  opacity: 1;
+}
+
+/* Mobile: Disable resize */
+@media (max-width: 480px) {
+  .pc-resize-handle {
+    display: none;
+  }
+}
+
+/* Error Toast Notification */
+.pc-error-toast {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  width: 340px;
+  background: var(--pc-bg-surface);
+  border: 1px solid var(--pc-border);
+  border-left-width: 4px;
+  border-radius: var(--pc-radius-md);
+  box-shadow: var(--pc-shadow-lg);
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transform: translateY(20px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s var(--pc-spring);
+  pointer-events: auto;
+  z-index: 2147483648;
+  /* Above everything */
+}
+
+.pc-error-toast.visible {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.pc-toast-icon {
+  font-size: 20px;
+  line-height: 1;
+  padding-top: 2px;
+}
+
+.pc-toast-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.pc-toast-title {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: var(--pc-text);
+}
+
+.pc-toast-msg {
+  font-size: 13px;
+  color: var(--pc-text-muted);
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.pc-toast-close {
+  background: transparent;
+  border: none;
+  color: var(--pc-text-muted);
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.pc-toast-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--pc-text);
+}

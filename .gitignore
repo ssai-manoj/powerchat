@@ -1,0 +1,26 @@
+# System Files
+.DS_Store
+Thumbs.db
+ios/
+
+# Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build
+dist/
+build/
+*.zip
+
+# Secrets & Config
+.env
+.env.local
+config.local.js
+keys/

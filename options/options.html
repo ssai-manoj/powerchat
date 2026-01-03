@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PowerChat Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>
+        ⚡ PowerChat
+      </h1>
+      <p class="subtitle">Configure your AI assistant</p>
+    </header>
+
+    <main>
+      <!-- Configuration Card -->
+      <section class="card">
+        <h2>API Security & Model</h2>
+
+        <div class="form-group">
+          <label for="provider">AI Provider</label>
+          <select id="provider">
+            <option value="openai">OpenAI</option>
+            <option value="gemini">Google Gemini</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="apiKey">API Key</label>
+          <div class="input-wrapper">
+            <input type="password" id="apiKey" placeholder="sk-...">
+            <button id="toggleKey" class="icon-btn" aria-label="Toggle visibility">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+          <p class="hint" id="apiKeyHint">
+            Get your API key from <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI Dashboard</a>
+          </p>
+          <p class="hint" style="color: #ef4444; display: none;" id="keyError">
+            API Key is required
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label for="model">Model Selection</label>
+          <div class="model-row">
+            <select id="model">
+              <!-- Populated via JS -->
+            </select>
+            <button id="fetchModelsBtn" class="secondary-btn" style="display: none;">Refresh</button>
+          </div>
+          <div id="modelList" class="model-list" style="display: none;"></div>
+        </div>
+
+        <div class="actions">
+          <button id="saveBtn" class="primary-btn">Save Configuration</button>
+          <span id="status" class="status"></span>
+        </div>
+      </section>
+
+      <!-- Usage Card -->
+      <section class="card">
+        <h2>Quick Start</h2>
+        <ol class="instructions">
+          <li>Navigate to any webpage you want to chat with.</li>
+          <li>Look for the <span>⚡</span> icon in the bottom right.</li>
+          <li>Click to open the semantic search overlay.</li>
+          <li>Ask intelligent questions about the page content.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <p>PowerChat v1.0.0 • Premium AI Assistant</p>
+    </footer>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+
+</html>
